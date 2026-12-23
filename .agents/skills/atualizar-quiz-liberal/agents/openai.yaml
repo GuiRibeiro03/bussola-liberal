@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bússola Liberal"
+  short_description: "Rever as perguntas e fontes dos dois questionários"
+  default_prompt: "Usa $atualizar-quiz-liberal para rever as perguntas e as posições das listas com base nas moções disponíveis."

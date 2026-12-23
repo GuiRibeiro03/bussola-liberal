@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 295">
+ <defs>
+  <linearGradient id="ink" x2="0.9" y2="0.2">
+   <stop stop-color="#11407d"/><stop offset="1" stop-color="#071f48"/>
+  </linearGradient>
+  <linearGradient id="side" x2="0.9" y2="0.4">
+   <stop stop-color="#068cd7"/><stop offset="1" stop-color="#0654ab"/>
+  </linearGradient>
+  <pattern id="dot" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+   <circle cx="2" cy="2" r="1" fill="#0b70bd"/>
+  </pattern>
+  <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+   <path d="M1 0v5" stroke="#77d7ff" stroke-width="1.2"/>
+  </pattern>
+  <g id="mic">
+   <path d="M-50 78V67Q-50 61 -46 55L-12 8L0 0" fill="none" stroke="#061e40" stroke-width="5"/>
+   <path d="M-48 61 -14 12" stroke="#2474ab" stroke-width="1.2"/>
+   <g transform="rotate(-32)">
+    <rect x="-16" y="-4.8" width="33" height="10" rx="3" fill="#0d2f5c"/>
+    <path d="M-13 -2h11" stroke="#75cbfa" stroke-width="1.6"/>
+    <rect x="-2" y="-6" width="6" height="12" rx="1" fill="#008fd9"/>
+    <rect x="3" y="-9" width="34" height="18" rx="8" fill="#081e40"/>
+    <path d="M7 -5q2 -2 6 -2h14q3 0 5 2z" fill="#3c6898"/>
+   </g>
+   <path d="M-62 79v-7l5 -4h15l5 4v7" fill="#0c274c"/>
+  </g>
+ </defs>
+ <circle cx="207" cy="188" r="127" fill="#94caff"/>
+ <circle cx="210" cy="184" r="106" fill="#fcfdff"/>
+ <path d="M75 199a136 136 0 0 1 270 -29" fill="none" stroke="#207bfe" stroke-dasharray="1 5" stroke-width="2"/>
+ <path fill="#207bfe" d="M40 143l16 7 19 -10 -18 16zM74 110l12 6 16 -9 -15 14zM302 59l15 5 11 -10 -10 15z"/>
+ <path d="M0 292Q70 273 120 201T380 91v240H0Z" fill="#94caff"/>
+ <path d="M18 281Q70 251 120 226T380 85V292H18Z" fill="url(#dot)" opacity=".7"/>
+ <path d="M0 294C75 256 85 289 182 231S280 122 365 123v179H0" fill="#207bfe"/>
+ <path d="M1 281Q45 265 116 262T357 146" stroke="#fff" stroke-width="2" fill="none"/>
+ <g transform="translate(-68 40) scale(.87 1.10)">
+ <g>
+  <path fill="#011d43" d="M166 144 274 126 470 141 358 171z"/>
+  <use xlink:href="#mic" transform="translate(280 65)"/>
+  <use xlink:href="#mic" transform="translate(383 80) scale(.8)"/>
+  <path fill="url(#ink)" d="M191 151 359 177 356 265H205z"/>
+  <path fill="url(#side)" d="M359 177 451 152 433 263H356z"/>
+  <path fill="url(#lines)" opacity=".45" d="m359 179 82 -21 -86 111z"/>
+  <path fill="#001838" opacity=".75" d="m190 148 169 24 93 -26 -4 30 -89 37 -163 -28z"/>
+  <path fill="#133b72" d="m162 141 197 26v28l-189 -28z"/>
+  <path fill="#066ac2" d="M359 167 475 139 468 165 359 195z"/>
+  <path fill="#37bdff" d="M162 141 359 167 475 139 475 145 359 173 164 147z"/>
+  <path fill="#a2e8ff" d="M162 141 359 167 475 139 359 163z"/>
+  <path fill="#33adf0" d="m206 181 6 1 11 66h-6zM345 203l3 1 -1 44h-3z" opacity=".45"/>
+  <path d="M252 248l47 -31 17 2 -42 29z" fill="#0db5fd"/>
+  <path d="M252 248l37 -25 -21 -3 -20 13z" fill="#e1faff"/>
+  <path d="M287 248l26 -20 -10 20" fill="#097cdc"/>
+ </g>
+ </g>
+</svg>

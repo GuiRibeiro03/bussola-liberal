@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Compara as tuas ideias com as propostas das listas à Comissão Executiva e ao Conselho Nacional da Iniciativa Liberal. Projeto independente.">
+  <title>Bússola Liberal</title>
+  <link rel="icon" href="assets/compass.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="#inicio" aria-label="Bússola Liberal · Início"><span class="logo"></span>Bússola&nbsp;<span>Liberal</span></a>
+      <nav aria-label="Informação">
+        <button data-dialog="help" aria-label="Como funciona" data-icon="question"><span>Como funciona</span></button>
+        <button data-dialog="sources" aria-label="Fontes" data-icon="book"><span>Fontes</span></button>
+        <button id="theme" aria-label="Ativar modo escuro" title="Ativar modo escuro" data-icon="moon"></button>
+      </nav>
+    </div>
+  </header>
+  <main id="main"><noscript>Ativa o JavaScript para responder aos questionários.</noscript></main>
+  <footer class="wrap"><span>Projeto independente e não oficial</span><button data-dialog="privacy" data-icon="lock">Privacidade</button></footer>
+  <dialog aria-labelledby="modal-heading">
+    <div class="modal-top">
+      <h2 id="modal-heading"></h2>
+      <form method="dialog"><button class="close" data-icon="close" aria-label="Fechar" autofocus></button></form>
+    </div>
+    <div id="modal-body"></div>
+  </dialog>
+  <script type="module" src="start.js"></script>
+</body>
+</html>
