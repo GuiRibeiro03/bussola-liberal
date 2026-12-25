@@ -7,6 +7,10 @@ export const scale = [
 ]
 export const minimum = 3
 
+export function parseOpinion(raw) {
+  return scale.find(option => String(option.value) === raw)?.value
+}
+
 export function answerLabel(value) {
   return scale.find(item => item.value === value)?.label ?? 'Sem resposta'
 }

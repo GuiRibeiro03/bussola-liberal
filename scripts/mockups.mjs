@@ -1,3 +1,4 @@
+import './indicators.mjs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { build } from 'esbuild'
 import { icon } from '../app/icons.js'

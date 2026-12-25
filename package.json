@@ -8,10 +8,14 @@
     "start": "npm run dev",
     "test": "node --test",
     "build": "node scripts/build.mjs && node scripts/mockups.mjs",
-    "check": "npm test && npm run build"
+    "check": "npm run build && npm run build:vercel",
+    "build:vercel": "npm test && node scripts/production.mjs && node scripts/verify.mjs --files",
+    "preview": "node scripts/production.mjs && node scripts/preview.mjs",
+    "security": "node scripts/production.mjs && node scripts/verify.mjs --local",
+    "security:live": "node scripts/verify.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": "24.x"
   },
   "devDependencies": {
     "esbuild": "0.25.12"

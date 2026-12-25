@@ -42,10 +42,10 @@ A referência da edição é o [calendário da XI Convenção](https://iniciativ
 
 ## Desenvolver
 
-É preciso Node.js 20 ou superior e npm para reconstruir o ficheiro. A única dependência de desenvolvimento é o esbuild.
+Usa Node.js 24 e npm. A única dependência de desenvolvimento direta é o esbuild.
 
 ```sh
-npm ci
+npm ci --include=dev --ignore-scripts
 npm run dev
 ```
 
@@ -57,7 +57,15 @@ npm run build
 npm run check
 ```
 
-O último comando corre os testes e gera os dois ficheiros HTML autónomos. Evita editar diretamente os ficheiros gerados. Ao acrescentar uma lista, associa ao seu identificador em `palette` uma cor para cada modo. Mantém o identificador se uma candidatura passar a ter uma letra confirmada.
+O último comando gera o quiz autónomo, a demonstração e a galeria de ecrãs, corre os testes e verifica a compilação para a Vercel. Evita editar diretamente os ficheiros gerados. Ao acrescentar uma lista, associa ao seu identificador em `palette` uma cor para cada modo. Mantém o identificador se uma candidatura passar a ter uma letra confirmada.
+
+## Vercel e segurança
+
+O [guia de segurança](SECURITY.md) explica os cabeçalhos, a integridade dos recursos, o tratamento de relatórios CSP, os controlos de publicação e a resposta a incidentes. A Vercel usa `npm run build:vercel` e publica apenas `.site/` e a função `/api/csp-report`. Reserva `dist/` para utilização local. Os testes não requerem segredos ou contas de utilizador.
+
+Usa `npm run preview` para rever a política de produção no navegador e `npm run security` para os testes HTTP locais. Após publicar, executa `npm run security:live -- https://quiz.example.org` com o teu domínio real. Os relatórios ficam em `reports/`.
+
+## Estrutura
 
 | Ficheiro | Responsabilidade |
 | --- | --- |

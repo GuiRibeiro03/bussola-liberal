@@ -24,14 +24,20 @@ export const palette = {
   },
 }
 
-export const link = (url, label) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`
+const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
+const escapeHTML = text => String(text).replace(/[&<>"']/g, c => entities[c])
+
+export function link(url, label) {
+  const parsed = new URL(url)
+  if (parsed.protocol !== 'https:' || parsed.username || parsed.password) throw Error('Invalid source URL')
+  return `<a href="${escapeHTML(parsed.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)}</a>`
+}
 export const available = list => Object.keys(list.positions).length
 export const listName = list => [list.label, list.name].filter(Boolean).join(' · ')
 export const notesButton = `<button class="text-link" data-dialog="notes">${icon('book')} Consultar posições individuais</button>`
 
 export function colors(quiz, list) {
-  const [light, dark] = palette[quiz.id][list.id]
-  return `--day:${light};--night:${dark}`
+  return `list-${quiz.id}-${list.id}`
 }
 
 function evidence(list, entry, quiz) {
@@ -82,15 +88,15 @@ export function resultRow(quiz, result) {
   const badge = list.label || list.name.split(' ').map(word => word[0]).join('')
   const name = list.name ? `<b>${list.name}</b>` : ''
   const caption = valid ? `Cálculo baseado em ${count} das ${total} perguntas` : missingReason(list, count)
-  return `<details class="result${valid ? '' : ' insufficient'}" style="${colors(quiz, list)}">
-    <summary aria-label="Detalhes de ${listName(list)}. ${valid ? score + '% de afinidade' : 'Dados insuficientes'}. ${caption}">
+  return `<details class="result${valid ? '' : ' insufficient'} ${colors(quiz, list)}">
+    <summary aria-label="Detalhes de ${escapeHTML(listName(list))}. ${valid ? score + '% de afinidade' : 'Dados insuficientes'}. ${escapeHTML(caption)}">
       <span class="result-title">
         <span class="identity"><span class="list-badge">${badge}</span>${name}</span>
         ${valid ? `<strong class="percent">${score}%</strong>` : '<span class="unscored">Dados insuficientes</span>'}
       </span>
       ${valid ? `<span class="meter" role="meter" aria-label="Afinidade com ${listName(list)}"
         aria-valuemin="0" aria-valuemax="100" aria-valuenow="${score}" aria-valuetext="${score}%">
-        <span style="width:${score}%"></span></span>` : ''}
+        <span></span></span>` : ''}
       <span class="result-meta">
         <span>${caption}</span>
         <span class="disclosure"><span class="closed-text">Detalhes</span><span class="open-text">Fechar</span>${icon('fold')}</span>

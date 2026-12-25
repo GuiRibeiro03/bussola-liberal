@@ -17,6 +17,13 @@ Versão inicial para a XI Convenção Nacional da Iniciativa Liberal. O objetivo
 | R09 | Permitir manutenção | Uma única fonte de dados alimenta perguntas e posições. Os testes verificam as referências, a escala e casos sem dados. O HTML gerado abre sem servidor. |
 | R13 | Escolher como avançar | O interruptor «Avanço automático» começa ligado nos dois quizzes. Ao escolher uma resposta, o quiz avança ou apresenta os resultados no fim, sem botão de confirmação. Com o interruptor desligado, «Seguinte» ou «Ver resultados» fica disponível depois da escolha. Mudar de modo mantém a seleção e a pergunta atual. A revisão a partir dos resultados mantém a confirmação explícita. |
 
+## Segurança de publicação
+
+| ID | Necessidade | Critério de aceitação |
+| --- | --- | --- |
+| R14 | Manter o acesso público e anónimo | Os dois quizzes funcionam com CSP restritiva, sem cookies da aplicação, contas, envio de opiniões ou recursos de terceiros. O coletor técnico rejeita dados inválidos e só regista categorias e contagens. |
+| R15 | Publicar uma versão verificável | A compilação valida o HTML, as referências locais, SRI e os cabeçalhos. A verificação remota exige HTTPS, HSTS, cadeia válida e certificado com mais de 14 dias de validade. |
+
 ## Apresentação dos resultados nos dois quizzes
 
 | ID | Necessidade | Critério de aceitação |

@@ -32,7 +32,7 @@ for (const quiz of [ce, cn]) {
         assert.ok(row.includes('Cálculo baseado em ' + count + ' das ' + quiz.questions.length + ' perguntas'))
         assert.match(row, /role="meter"/)
         assert.ok(row.includes('aria-valuenow="' + score + '"'))
-        assert.ok(row.includes('width:' + score + '%'))
+        assert.doesNotMatch(row, / style=/)
         assert.equal(row.match(/class="evidence"/g).length, count)
       }
     }
@@ -43,7 +43,7 @@ test('Dois resultados de 81% têm barras iguais com 9 e 4 comparações', () => 
   const results = compare(ce, exampleAnswers.ce)
   assert.deepEqual(results.map(r => [r.score, r.count]), [[77, 11], [81, 9], [81, 4], [null, 0]])
   const panel = comparisonPanel(ce, results)
-  assert.equal(panel.match(/width:81%/g).length, 2)
+  assert.equal(panel.match(/aria-valuenow="81"/g).length, 2)
   assert.match(panel, /850 de 1100 pontos possíveis · 77%/)
 })
 
@@ -54,7 +54,7 @@ test('Rever uma resposta mantém as cores e atualiza só as barras afetadas', ()
   after.forEach((result, i) => {
     const row = resultRow(ce, result)
     assert.ok(row.includes(colors(ce, before[i].list)))
-    if (i < 2) assert.ok(row.includes('width:' + result.score + '%'))
+    if (i < 2) assert.ok(row.includes('aria-valuenow="' + result.score + '"'))
     else assert.equal(row, resultRow(ce, before[i]))
   })
 })
@@ -64,7 +64,7 @@ test('Discordância total mostra 0%, sem confundir a falta de respostas com um r
   const answers = Object.fromEntries(positions.map(([id, p]) => [id, -p.value]))
   const row = resultRow(ce, compare(ce, answers)[0])
   assert.match(row, /aria-valuenow="0"/)
-  assert.match(row, /width:0%/)
+  assert.doesNotMatch(row, / style=/)
   assert.doesNotMatch(row, /Dados insuficientes/)
   const empty = comparisonPanel(ce, compare(ce, {}))
   assert.doesNotMatch(empty, /role="meter"/)

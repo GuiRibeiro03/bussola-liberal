@@ -1,6 +1,6 @@
 import { home, resultsPage } from './views.js'
 import { quizzes, sources, personalNotes } from './content.js'
-import { answerLabel, newSession, advance, minimum } from './quiz.js'
+import { parseOpinion, answerLabel, newSession, advance, minimum } from './quiz.js'
 import { questionPage, choices } from './question.js'
 import { colors, link, available, listName, notesButton } from './results.js'
 import { icon } from './icons.js'
@@ -40,7 +40,7 @@ function route() {
 
 function coverage(quiz) {
   return `<ul class="coverage">${quiz.lists.map(list => `<li>
-    <span class="source-id" style="${colors(quiz, list)}">${listName(list)}<small>${list.status ?? 'Moção por integrar'}</small></span>
+    <span class="source-id ${colors(quiz, list)}">${listName(list)}<small>${list.status ?? 'Moção por integrar'}</small></span>
     <b>${available(list)} / ${quiz.questions.length}</b>
   </li>`).join('')}</ul>`
 }
@@ -79,7 +79,7 @@ const dialogs = {
     <button class="text-link" data-dialog="sources">${icon('book')} Ver fontes e cobertura</button>`],
   privacy: () => ['Privacidade', `
     <p>As respostas e os resultados ficam na memória deste separador. Podes alternar entre quizzes sem perder o progresso. Se atualizares a página ou fechares o separador, os dados são apagados.</p>
-    <p>O quiz não envia respostas, não usa cookies e não pede identificação. As ligações para as fontes abrem páginas externas.</p>
+    <p>O quiz não envia respostas, não usa cookies e não pede identificação. Na versão online, o navegador pode enviar relatórios técnicos de segurança ao próprio site. A aplicação regista apenas o tipo de violação e a contagem. As ligações para as fontes abrem páginas externas.</p>
     <button class="text-link" data-dialog="clear">Apagar todas as respostas</button>`],
   reset: () => ['Recomeçar quiz?', `<p>As tuas respostas ao quiz ${active.name} serão apagadas. O outro quiz fica como está.</p>
     <div class="bottom-actions"><button data-act="cancel">Cancelar</button><button class="primary" data-act="reset">Recomeçar</button></div>`],
@@ -130,6 +130,7 @@ document.addEventListener('click', event => {
   const { act, edit, dialog: modal } = button.dataset
   if (modal) return showDialog(modal)
   if (edit !== undefined) {
+    if (!active || !session().completed || !/^\d+$/.test(edit) || !active.questions[Number(edit)]) return
     dialog.close()
     Object.assign(session(), { index: Number(edit), editing: true, completed: false })
     return render()
@@ -137,7 +138,7 @@ document.addEventListener('click', event => {
   switch (act) {
     case 'auto-advance': return toggleAdvance(button)
     case 'skip': return submit(null)
-    case 'prev': session().index--; return render()
+    case 'prev': if (session().index > 0) session().index--; return render()
     case 'cancel-edit': Object.assign(session(), { editing: false, completed: true }); return render()
     case 'home': return goHome()
     case 'cancel': return dialog.close()
@@ -166,7 +167,8 @@ main.addEventListener('submit', event => {
   const value = event.submitter?.name === 'opinion'
     ? event.submitter.value
     : new FormData(event.target).get('opinion')
-  if (value !== null) submit(Number(value))
+  const opinion = parseOpinion(value)
+  if (opinion !== undefined) submit(opinion)
 })
 export function start(examples = {}) {
   for (const [id, answers] of Object.entries(examples)) {

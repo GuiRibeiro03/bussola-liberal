@@ -36,6 +36,13 @@ Os requisitos R10 a R12 aplicam-se à versão atual. À medida que chegarem nova
 - [ ] Conferir duas médias à mão, um caso com dados insuficientes e um empate. Abrir as referências dos resultados.
 - [ ] Rever as notas de versão e decidir o local de alojamento caso se pretenda divulgar a app.
 
+## 5. Segurança de publicação
+
+- [x] Isolar os ficheiros de produção e verificar a CSP, os hashes SRI, os controlos HTTP e os relatórios técnicos em ambiente local.
+- [x] Definir as verificações de CI, atualizações de dependências e o [procedimento de auditoria](SECURITY.md).
+- [ ] Confirmar as regras de proteção do ramo, o WAF, os destinatários dos alertas e a variável `PRODUCTION_URL` no projeto alojado.
+- [ ] Executar a verificação remota após publicação e anexar o relatório à revisão da edição.
+
 ## Modelo de tarefa
 
 | Campo | A preencher |

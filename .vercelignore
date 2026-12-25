@@ -1,0 +1,11 @@
+.git/
+.github/
+.agents/
+dist/
+.site/
+reports/
+.env*
+*.key
+*.pem
+*.zip
+node_modules/

@@ -3,3 +3,9 @@ dist/
 .DS_Store
 *.log
 .env*
+.vercel/
+.site/
+reports/
+app/indicators.css
+*.pem
+*.key

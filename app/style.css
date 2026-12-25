@@ -1,3 +1,4 @@
+@import "./indicators.css";
 @font-face {
   font-family: 'DM Sans';
   src: url('./assets/dm-sans.woff2') format('woff2');
